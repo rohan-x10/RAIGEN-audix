@@ -3,28 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RAIGEN AudixFF - Official App Download</title>
-  <meta name="description" content="Download RAIGEN AudixFF v1.0 - Game Mic Audio Injector with Root & Shizuku Support." />
+  <title>RAIGEN AudixFF — Official Game Mic, Voice Changer &amp; Audio Engine</title>
+  <meta name="description" content="Download RAIGEN AudixFF — Professional Android game mic audio injector, real-time formant voice changer, background YouTube player, and floating soundboard with Root & Shizuku support." />
+  <meta name="theme-color" content="#07090e" />
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/08705D5F-C7C4-40B0-8C14-48ED024E2809.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
     :root {
-      --bg: #090b10;
-      --surface: rgba(20, 24, 34, 0.78);
-      --surface-solid: #141822;
-      --surface-elevated: #1b202e;
+      --bg: #07090e;
+      --bg-2: #0c1018;
+      --surface: rgba(18, 22, 33, 0.74);
+      --surface-solid: #121621;
+      --surface-elevated: #191f2e;
+      --surface-hover: #21283b;
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text-primary: #f4f6fb;
-      --text-secondary: #949eb5;
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f3f6fc;
+      --text-secondary: #97a3ba;
+      --text-muted: #647089;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
       --success: #34d399;
-      --success-bg: rgba(52, 211, 153, 0.12);
+      --success-soft: rgba(52, 211, 153, 0.13);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.13);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
@@ -34,178 +50,526 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text-primary);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 36px;
-      line-height: 1.5;
+      overflow-x: hidden;
+      line-height: 1.55;
+      position: relative;
     }
 
-    .container {
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* Ambient Animated Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      overflow: hidden;
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
     }
 
-    /* Top Brand Bar */
-    .topbar {
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.34;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #0284c7;
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #4f46e5;
+      top: 180px;
+      right: -120px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: #059669;
+      bottom: 80px;
+      left: 10%;
+      opacity: 0.16;
+      animation-delay: -9s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, 22px) scale(1.08); }
+      100% { transform: translate(-20px, 36px) scale(0.95); }
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 9, 14, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 2px 6px;
+      gap: 12px;
     }
 
-    .brand-tag {
-      display: inline-flex;
+    .nav-brand {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .nav-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .nav-brand-text strong {
+      font-size: 14px;
+      font-weight: 800;
       letter-spacing: 0.02em;
     }
 
-    .brand-tag i {
+    .nav-brand-text span {
+      font-size: 10px;
       color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .verified-pill {
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .nav-cta:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Layout Wrapper */
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Reusable Glass Card */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      pointer-events: none;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      padding: 26px 20px 24px;
+      background: linear-gradient(160deg, rgba(20, 26, 40, 0.88) 0%, rgba(13, 17, 26, 0.92) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--success);
-      background: var(--success-bg);
-      border: 1px solid rgba(52, 211, 153, 0.22);
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
+      letter-spacing: 0.01em;
     }
 
-    /* Main Glass Card */
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
+    .pill-live {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
     }
 
-    /* App Header */
-    .app-header {
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent-glow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    .pill-safe {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .app-identity {
       display: flex;
       align-items: center;
       gap: 16px;
     }
 
-    .app-icon-wrap {
-      width: 78px;
-      height: 78px;
-      border-radius: 20px;
-      overflow: hidden;
+    .app-icon-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
       flex-shrink: 0;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
     }
 
-    .app-icon-wrap img {
+    .app-icon-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: 24px;
+      background: conic-gradient(from 0deg, #38bdf8, #818cf8, #34d399, #38bdf8);
+      animation: spinSlow 7s linear infinite;
+      opacity: 0.78;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .app-icon-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      overflow: hidden;
+      background: var(--surface-solid);
+      border: 2px solid var(--bg);
+    }
+
+    .app-icon-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .app-meta {
-      flex: 1;
-      min-width: 0;
+    .app-info h1 {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .app-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
+    .verified-icon {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .dev-line {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .app-title i {
-      font-size: 15px;
-      color: var(--accent);
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      max-width: 560px;
     }
 
-    .app-dev {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
+    /* Live Waveform Strip */
+    .wave-box {
+      background: rgba(9, 12, 19, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wave-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 108px;
+    }
+
+    .wave-meta span:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .wave-meta span:last-child {
+      font-size: 11px;
+      color: var(--text-muted);
       margin-top: 2px;
     }
 
-    .app-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 4px;
+    #waveCanvas {
+      width: 100%;
+      height: 44px;
+      display: block;
     }
 
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      text-align: center;
+    /* Hero Action Buttons */
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .stat-item {
+    .btn-primary {
       position: relative;
-      padding: 0 6px;
+      overflow: hidden;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #818cf8 100%);
+      color: #04101d;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .stat-item:not(:last-child)::after {
+    .btn-primary::after {
       content: "";
       position: absolute;
-      right: 0;
-      top: 15%;
-      height: 70%;
-      width: 1px;
-      background: var(--border);
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.6s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.38);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 15px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .download-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .download-sub span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .download-sub i {
+      color: var(--success);
+      font-size: 11px;
+    }
+
+    /* Stats Row */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-box {
+      background: rgba(10, 13, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
     }
 
     .stat-val {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .stat-val i {
-      font-size: 12px;
       color: var(--accent);
+      font-size: 13px;
     }
 
     .stat-lbl {
@@ -214,204 +578,785 @@
       margin-top: 3px;
     }
 
-    /* Download Button */
-    .btn-download {
-      margin-top: 18px;
-      width: 100%;
+    /* Section Header */
+    .section-head {
       display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--accent);
-      color: #05101a;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 14px 20px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: transform 0.16s ease, background-color 0.2s ease;
-      cursor: pointer;
+      gap: 7px;
     }
 
-    .btn-download:hover {
-      background: #5cc9fa;
+    .section-title {
+      font-size: clamp(19px, 4vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    .btn-download:active {
-      transform: scale(0.98);
-    }
-
-    .file-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 10px;
-      font-size: 11.5px;
+    .section-sub {
+      font-size: 13px;
       color: var(--text-secondary);
     }
 
-    .file-note i {
-      color: var(--success);
+    /* Feature Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
-    /* Section Headings */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .sec-head i {
-      color: var(--accent);
-      font-size: 13px;
-    }
-
-    /* Feature List */
-    .feature-list {
+    .feature-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
-    .feature-row {
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.34);
+      background: #151a27;
+    }
+
+    .f-top {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .f-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--accent);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 17px;
       flex-shrink: 0;
     }
 
-    .f-text h4 {
-      font-size: 13px;
+    .f-icon.cyan { background: var(--accent-soft); color: var(--accent); }
+    .f-icon.indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .f-icon.green { background: var(--success-soft); color: var(--success); }
+    .f-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .f-icon.rose { background: var(--rose-soft); color: var(--rose); }
+
+    .f-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
       font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .feature-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
       color: var(--text-primary);
     }
 
-    .f-text p {
-      font-size: 11.5px;
+    .feature-card p {
+      font-size: 12.8px;
       color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-top: 2px;
     }
 
-    /* Install Steps */
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
+    .mini-pill {
       font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step strong {
+      font-weight: 500;
       color: var(--text-primary);
-      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 8px;
     }
 
-    /* Social Links */
-    .social-row {
+    /* Interactive Voice Presets Lab */
+    .voice-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
-    .social-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      padding: 11px 12px;
-      border-radius: 13px;
+    }
+
+    .preset-btn {
+      text-align: left;
       background: var(--surface-solid);
       border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
       color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
     }
 
-    .social-btn:hover {
+    .preset-btn:hover {
       border-color: var(--border-strong);
       background: var(--surface-elevated);
     }
 
-    .social-btn.tg i {
-      color: #38bdf8;
+    .preset-btn.active {
+      background: rgba(56, 189, 248, 0.13);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
     }
 
-    .social-btn.yt i {
-      color: #f87171;
+    .preset-ic {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--surface-elevated);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
     }
 
-    .footer {
-      text-align: center;
+    .preset-btn.active .preset-ic {
+      background: var(--accent);
+      color: #04101d;
+    }
+
+    .preset-txt {
+      min-width: 0;
+    }
+
+    .preset-txt strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preset-txt span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .voice-inspector {
+      background: rgba(9, 12, 19, 0.78);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .vi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vi-head h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .vi-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .vi-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
       font-size: 11.5px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .meter-label strong {
+      color: var(--text-primary);
+    }
+
+    .meter-track {
+      height: 7px;
+      background: var(--surface-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--indigo));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vi-note {
+      font-size: 11.5px;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Interactive Overlay Preview */
+    .overlay-mockup {
+      background: #0b0e15;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .ov-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .ov-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff3b30, #ffcc00, #34c759, #38bdf8, #a855f7, #ff3b30);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowMove 4s linear infinite;
+    }
+
+    @keyframes rainbowMove {
+      to { background-position: 200% center; }
+    }
+
+    .ov-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ov-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ov-chip.voice { background: var(--accent-soft); color: var(--accent); }
+    .ov-chip.inj { background: var(--success-soft); color: var(--success); }
+
+    .ov-body {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ov-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-solid);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .ov-tab-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .ov-tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ov-screen {
+      flex: 1;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 162px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ov-screen h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ov-screen h4 i { color: var(--accent); }
+
+    .ov-screen p {
+      font-size: 12.5px;
       color: var(--text-secondary);
       margin-top: 6px;
     }
 
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--surface-elevated);
+    .ov-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .ov-highlights span {
+      font-size: 11px;
+      font-weight: 600;
       color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    /* How To Use — Mode Switcher + Timeline */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(9, 12, 19, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
+      color: var(--text-primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      transition: border-color 0.2s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 12.6px;
+      color: var(--text-secondary);
+    }
+
+    .step-content code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Quick Control Cheat-Sheet */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(52, 211, 153, 0.06);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .tip-item i {
+      color: var(--success);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .tip-item strong {
+      color: var(--text-primary);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-q i {
+      color: var(--accent);
+      font-size: 12px;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-q i {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 16px 15px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Community Section */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-elevated);
+    }
+
+    .social-card.tg:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .social-card.yt:hover { border-color: rgba(248, 113, 113, 0.45); }
+
+    .social-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .social-card.tg .social-icon { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+    .social-card.yt .social-icon { background: rgba(248, 113, 113, 0.14); color: #f87171; }
+
+    .social-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .social-info strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .social-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .social-arrow {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding-top: 8px;
+      color: var(--text-muted);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    footer strong {
+      color: var(--text-secondary);
+    }
+
+    /* Sticky Bottom Mobile Download Bar */
+    .sticky-dl {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(18, 23, 35, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      z-index: 80;
+    }
+
+    .sticky-dl.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .sticky-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sticky-left img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .sticky-left div strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sticky-left div span {
+      display: block;
+      font-size: 11px;
+      color: var(--success);
+    }
+
+    .sticky-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #04101d;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(18, 24, 37, 0.96);
+      color: var(--text-primary);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 100;
+      z-index: 120;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
       white-space: nowrap;
     }
 
@@ -423,171 +1368,758 @@
     .toast i {
       color: var(--success);
     }
+
+    /* Desktop / Tablet Enhancements */
+    @media (min-width: 680px) {
+      .nav-links { display: flex; }
+      .hero-card { padding: 34px 32px 28px; }
+      .hero-actions { flex-direction: row; }
+      .btn-primary { flex: 1.4; }
+      .btn-secondary { flex: 1; }
+      .stats-bar { grid-template-columns: repeat(4, 1fr); }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .voice-layout { grid-template-columns: 1.15fr 0.85fr; align-items: stretch; }
+      .tips-grid { grid-template-columns: repeat(2, 1fr); }
+      .social-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 900px) {
+      .bento-grid { grid-template-columns: repeat(3, 1fr); }
+    }
   </style>
 </head>
 <body>
 
-  <main class="container">
-    <div class="topbar">
-      <div class="brand-tag">
-        <i class="fa-solid fa-wave-square"></i>
-        <span>RAIGEN OFFICIAL</span>
-      </div>
-      <div class="verified-pill">
-        <i class="fa-solid fa-shield-halved"></i>
-        <span>Main ID Safe</span>
-      </div>
-    </div>
+  <!-- Ambient Animated Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-    <!-- Main App Card -->
-    <section class="card">
-      <div class="app-header">
-        <div class="app-icon-wrap">
-          <img
-            src="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/08705D5F-C7C4-40B0-8C14-48ED024E2809.png"
-            alt="RAIGEN AudixFF Icon"
-          />
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <img src="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/08705D5F-C7C4-40B0-8C14-48ED024E2809.png" alt="RAIGEN AudixFF" />
+        <div class="nav-brand-text">
+          <strong>RAIGEN AudixFF</strong>
+          <span>Official Studio</span>
         </div>
-        <div class="app-meta">
-          <h1 class="app-title">
-            RAIGEN AudixFF
-            <i class="fa-solid fa-circle-check" title="Verified Release"></i>
-          </h1>
-          <div class="app-dev">RAIGEN FF</div>
-          <div class="app-sub">In-Game Voice &amp; Audio Routing Utility</div>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-val">
-            <i class="fa-solid fa-download"></i>
-            <span>1,000+</span>
-          </div>
-          <div class="stat-lbl">Downloads</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-val">
-            <i class="fa-solid fa-code-branch"></i>
-            <span>v1.0</span>
-          </div>
-          <div class="stat-lbl">Version</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-val">
-            <i class="fa-brands fa-android"></i>
-            <span>10+</span>
-          </div>
-          <div class="stat-lbl">Android OS</div>
-        </div>
-      </div>
-
-      <a
-        id="downloadBtn"
-        class="btn-download"
-        href="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/RAIGEN_AUDIX_V2_TEST.apk"
-        download="RAIGEN_AudixFF_V1.apk"
-      >
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#voices">Voice Lab</a>
+        <a href="#overlay">Overlay</a>
+        <a href="#guide">How to Use</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/RAIGEN_AUDIX_V2_TEST.apk" download="RAIGEN_AudixFF.apk" class="nav-cta js-dl">
         <i class="fa-solid fa-download"></i>
-        <span id="btnLabel">Download APK (v1.0)</span>
+        <span>Get APK</span>
       </a>
+    </div>
+  </header>
 
-      <div class="file-note">
-        <i class="fa-solid fa-lock"></i>
-        <span>Official Signed Build &middot; RAIGEN_AudixFF_V1.apk</span>
-      </div>
-    </section>
+  <main id="top" class="wrapper">
 
-    <!-- Key Features -->
-    <section class="card">
-      <div class="sec-head">
-        <i class="fa-solid fa-sliders"></i>
-        <span>Key Features</span>
+    <!-- HERO SECTION -->
+    <section id="heroCard" class="glass-card hero-card reveal visible">
+      <div class="hero-badges">
+        <span class="pill pill-live">
+          <span class="pulse-dot"></span>
+          Root &amp; Shizuku Non-Root Ready
+        </span>
+        <span class="pill pill-safe">
+          <i class="fa-solid fa-shield-halved"></i>
+          Main ID Safe
+        </span>
       </div>
-      <div class="feature-list">
-        <div class="feature-row">
-          <div class="f-icon"><i class="fa-solid fa-microphone-lines"></i></div>
-          <div class="f-text">
-            <h4>Root &amp; Shizuku (Non-Root) Modes</h4>
-            <p>Route internal music and YouTube audio directly into game voice chat.</p>
+
+      <div class="hero-main">
+        <div class="app-identity">
+          <div class="app-icon-box">
+            <div class="app-icon-ring"></div>
+            <div class="app-icon-inner">
+              <img src="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/08705D5F-C7C4-40B0-8C14-48ED024E2809.png" alt="RAIGEN AudixFF App Icon" />
+            </div>
+          </div>
+          <div class="app-info">
+            <h1>
+              RAIGEN AudixFF
+              <i class="fa-solid fa-circle-check verified-icon" title="Verified Official Release"></i>
+            </h1>
+            <div class="dev-line">
+              <i class="fa-solid fa-bolt"></i>
+              <span>By RAIGEN FF</span>
+            </div>
+            <p class="hero-desc">
+              All-in-one Android game microphone audio router, real-time formant voice changer, background YouTube injector, and live community soundboard — controlled directly from a sleek floating overlay.
+            </p>
           </div>
         </div>
-        <div class="feature-row">
-          <div class="f-icon"><i class="fa-solid fa-headphones"></i></div>
-          <div class="f-text">
-            <h4>HD Stereo &amp; Local Monitor</h4>
-            <p>Crystal-clear stereo output with live headphone monitoring and voice mixing.</p>
+
+        <!-- Live Audio Engine Visualizer -->
+        <div class="wave-box">
+          <div class="wave-meta">
+            <span><i class="fa-solid fa-wave-square"></i> 48kHz DSP</span>
+            <span>HD Stereo + Voice FX</span>
+          </div>
+          <canvas id="waveCanvas"></canvas>
+        </div>
+
+        <!-- Download Buttons -->
+        <div class="hero-actions">
+          <a
+            id="mainDownloadBtn"
+            class="btn-primary js-dl"
+            href="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/RAIGEN_AUDIX_V2_TEST.apk"
+            download="RAIGEN_AudixFF.apk"
+          >
+            <i class="fa-solid fa-download"></i>
+            <span id="mainBtnLabel">Download Official APK</span>
+          </a>
+          <a href="#guide" class="btn-secondary">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Setup &amp; Usage Guide</span>
+          </a>
+        </div>
+
+        <div class="download-sub">
+          <span><i class="fa-solid fa-lock"></i> Official Signed Build</span>
+          <span><i class="fa-solid fa-microchip"></i> Zero Game File Editing</span>
+          <span><i class="fa-brands fa-android"></i> Android 10+ Supported</span>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-val"><i class="fa-solid fa-download"></i> 1,000+</div>
+          <div class="stat-lbl">Active Downloads</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val"><i class="fa-solid fa-wand-magic-sparkles"></i> 10+</div>
+          <div class="stat-lbl">Voice Presets</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val"><i class="fa-solid fa-headphones"></i> 48kHz</div>
+          <div class="stat-lbl">Stereo Engine</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val"><i class="fa-solid fa-shield-cat"></i> Dual</div>
+          <div class="stat-lbl">Root &amp; Shizuku</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL APP FEATURES (BENTO GRID) -->
+    <section id="features" class="reveal">
+      <div class="section-head">
+        <span class="section-eyebrow"><i class="fa-solid fa-sparkles"></i> Complete Feature Suite</span>
+        <h2 class="section-title">Everything Built Into RAIGEN AudixFF</h2>
+        <p class="section-sub">Engineered for crystal-clear in-game audio routing without touching game files.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="feature-card">
+          <div class="f-top">
+            <div class="f-icon cyan"><i class="fa-solid fa-microphone-lines"></i></div>
+            <span class="f-tag">AudioPolicy</span>
+          </div>
+          <h3>Root &amp; Shizuku Non-Root Modes</h3>
+          <p>Switch seamlessly between Non-Root Shizuku mode and Root daemon (Magisk, KernelSU, APatch) with optional privileged system module installation.</p>
+          <div class="mini-pills">
+            <span class="mini-pill">Shizuku Ready</span>
+            <span class="mini-pill">Root Daemon</span>
+            <span class="mini-pill">System Module</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="f-top">
+            <div class="f-icon indigo"><i class="fa-solid fa-sliders"></i></div>
+            <span class="f-tag">Real-Time DSP</span>
+          </div>
+          <h3>Formant &amp; Pitch Voice Changer</h3>
+          <p>Dedicated FFT formant-preserving DSP transforms your real voice live inside game voice chat while still letting music and sound clips mix smoothly.</p>
+          <div class="mini-pills">
+            <span class="mini-pill">Girl &amp; Anime</span>
+            <span class="mini-pill">Deep &amp; Monster</span>
+            <span class="mini-pill">Robot &amp; Radio</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="f-top">
+            <div class="f-icon rose"><i class="fa-brands fa-youtube"></i></div>
+            <span class="f-tag">Loopback</span>
+          </div>
+          <h3>Built-In Background YouTube</h3>
+          <p>Browse and play any YouTube track inside the app or floating overlay. Audio stays alive when minimized and routes directly into your mic in stereo.</p>
+          <div class="mini-pills">
+            <span class="mini-pill">Background Play</span>
+            <span class="mini-pill">Mobile / Desktop</span>
+            <span class="mini-pill">Promo Clean</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="f-top">
+            <div class="f-icon amber"><i class="fa-solid fa-icons"></i></div>
+            <span class="f-tag">Soundboard</span>
+          </div>
+          <h3>Community &amp; Local Sound Clips</h3>
+          <p>Explore Trending, For You, Meme, Funny, Gaming, Girl, Dialogue, and SFX clips. Save favorites offline, import local files, or upload clips to the community.</p>
+          <div class="mini-pills">
+            <span class="mini-pill">Offline Favs</span>
+            <span class="mini-pill">50-Clip Cache</span>
+            <span class="mini-pill">Preview + Inject</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="f-top">
+            <div class="f-icon green"><i class="fa-solid fa-layer-group"></i></div>
+            <span class="f-tag">In-Game UI</span>
+          </div>
+          <h3>Floating Game Overlay</h3>
+          <p>Compact draggable bubble adapts automatically to landscape games and portrait screens. Toggle Mic Inject, Voice, Music, YouTube, and Clips without leaving your match.</p>
+          <div class="mini-pills">
+            <span class="mini-pill">4-Tab Rail</span>
+            <span class="mini-pill">Long-Press Menu</span>
+            <span class="mini-pill">Quick Chips</span>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="f-top">
+            <div class="f-icon cyan"><i class="fa-solid fa-headphones"></i></div>
+            <span class="f-tag">Studio EQ</span>
+          </div>
+          <h3>HD Stereo, EQ &amp; Voice Mixing</h3>
+          <p>Choose Normal, Bass, DJ, or Loud profiles with smooth RMS leveling. Import device audio/video, enable Mix My Voice, Raw Mic bypass, or Local Monitor.</p>
+          <div class="mini-pills">
+            <span class="mini-pill">HD Stereo</span>
+            <span class="mini-pill">Mix My Voice</span>
+            <span class="mini-pill">Raw Mic</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE VOICE CHANGER LAB -->
+    <section id="voices" class="glass-card reveal">
+      <div class="section-head">
+        <span class="section-eyebrow"><i class="fa-solid fa-wave-square"></i> Real-Time Voice Lab</span>
+        <h2 class="section-title">10 Built-In Studio Voice Presets</h2>
+        <p class="section-sub">Tap any preset below to inspect its live pitch, formant, bass, and vocal effect profile.</p>
+      </div>
+
+      <div class="voice-layout">
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <div class="voice-inspector">
+          <div>
+            <div class="vi-head">
+              <h4 id="viName">Female</h4>
+              <span class="vi-tag" id="viTag">Natural Girl</span>
+            </div>
+            <p class="vi-desc" id="viDesc" style="margin-top:6px;">
+              Balanced pitch lift with natural vocal-tract formant shaping and subtle air softness for realistic feminine voice output.
+            </p>
+          </div>
+
+          <div class="meter-list">
+            <div class="meter-row">
+              <div class="meter-label"><span>Pitch Shift</span><strong id="mPitchVal">+7.5 st</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="mPitchBar" style="width:76%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>Formant Shift</span><strong id="mFormantVal">+2.6 st</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="mFormantBar" style="width:64%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>Bass / Warmth</span><strong id="mBassVal">-2.0 dB</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="mBassBar" style="width:42%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>FX Texture</span><strong id="mFxVal">Soft Air</strong></div>
+              <div class="meter-track"><div class="meter-fill" id="mFxBar" style="width:35%"></div></div>
+            </div>
+          </div>
+
+          <div class="vi-note">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span>Presets auto-sync from RAIGEN Cloud and switch live without restarting injection.</span>
           </div>
         </div>
-        <div class="feature-row">
-          <div class="f-icon"><i class="fa-solid fa-layer-group"></i></div>
-          <div class="f-text">
-            <h4>Floating Game Overlay</h4>
-            <p>Compact floating bubble with instant track switcher and built-in YouTube player.</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FLOATING OVERLAY PREVIEW -->
+    <section id="overlay" class="glass-card reveal">
+      <div class="section-head">
+        <span class="section-eyebrow"><i class="fa-solid fa-layer-group"></i> In-Game Control Center</span>
+        <h2 class="section-title">Explore the Floating Game Overlay</h2>
+        <p class="section-sub">Tap the side rail icons to preview all 4 floating tabs available right on top of your game.</p>
+      </div>
+
+      <div class="overlay-mockup">
+        <div class="ov-header">
+          <div class="ov-title">
+            <i class="fa-solid fa-grip-vertical" style="-webkit-text-fill-color:#97a3ba;"></i>
+            <span>RAIGEN AudixFF &middot; BY RAIGEN</span>
+          </div>
+          <div class="ov-chips">
+            <span class="ov-chip voice"><i class="fa-solid fa-microphone"></i> VOICE ON</span>
+            <span class="ov-chip inj"><i class="fa-solid fa-signal"></i> INJ ON</span>
+          </div>
+        </div>
+
+        <div class="ov-body">
+          <div class="ov-rail" id="ovRail">
+            <button type="button" class="ov-tab-btn active" data-tab="audio" title="Audio Library">
+              <i class="fa-solid fa-music"></i>
+            </button>
+            <button type="button" class="ov-tab-btn" data-tab="youtube" title="YouTube Player">
+              <i class="fa-brands fa-youtube"></i>
+            </button>
+            <button type="button" class="ov-tab-btn" data-tab="voice" title="Voice Changer">
+              <i class="fa-solid fa-wave-square"></i>
+            </button>
+            <button type="button" class="ov-tab-btn" data-tab="clips" title="Sound Clips">
+              <i class="fa-solid fa-sparkles"></i>
+            </button>
+          </div>
+
+          <div class="ov-screen" id="ovScreen">
+            <div>
+              <h4 id="ovTabTitle"><i class="fa-solid fa-music"></i> Device Audio &amp; Imported Tracks</h4>
+              <p id="ovTabDesc">Search all audio on your phone or imported video/audio tracks, seek smoothly, toggle Loop, boost Media Volume to MAX, and switch between Norm, Bass, DJ, and Loud modes on the fly.</p>
+            </div>
+            <div class="ov-highlights" id="ovTabPills">
+              <span>Instant Search</span>
+              <span>Play / Pause / Loop</span>
+              <span>Norm · Bass · DJ · Loud</span>
+              <span>Seek Bar</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Installation Guide -->
-    <section class="card">
-      <div class="sec-head">
-        <i class="fa-solid fa-circle-info"></i>
-        <span>How to Install</span>
+    <!-- STEP-BY-STEP HOW TO USE GUIDE -->
+    <section id="guide" class="glass-card reveal">
+      <div class="section-head">
+        <span class="section-eyebrow"><i class="fa-solid fa-compass"></i> Step-by-Step Guide</span>
+        <h2 class="section-title">How to Setup &amp; Use RAIGEN AudixFF</h2>
+        <p class="section-sub">Select your phone setup below to follow the exact activation steps.</p>
       </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">1</span>
-          <span>Tap <strong>Download APK (v1.0)</strong> above to save the installer.</span>
+
+      <div class="mode-switcher" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="shizuku" role="tab" aria-selected="true">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Non-Root (Shizuku)</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="root" role="tab" aria-selected="false">
+          <i class="fa-solid fa-terminal"></i>
+          <span>Root Mode (SU)</span>
+        </button>
+      </div>
+
+      <div class="timeline" id="guideTimeline"></div>
+
+      <div class="tips-grid">
+        <div class="tip-item">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><strong>Long-Press the Bubble:</strong> Hold the floating icon for quick links to open the main app, visit RAIGEN Channel, or close the overlay cleanly.</div>
         </div>
-        <div class="step">
-          <span class="step-num">2</span>
-          <span>Open the file and allow <strong>Install from Unknown Sources</strong>.</span>
+        <div class="tip-item">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><strong>Minimize YouTube Without Stopping:</strong> Tap minimize on the overlay while a YouTube song plays — audio keeps injecting seamlessly in the background.</div>
         </div>
-        <div class="step">
-          <span class="step-num">3</span>
-          <span>Grant Overlay, Audio, and <strong>Shizuku</strong> or <strong>Root</strong> access.</span>
+        <div class="tip-item">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><strong>Talk + Play Music Together:</strong> Turn on <code>VOICE ON</code> in the overlay header or <strong>Mix My Voice</strong> in Engine to speak alongside music or voice effects.</div>
+        </div>
+        <div class="tip-item">
+          <i class="fa-solid fa-circle-check"></i>
+          <div><strong>Offline Soundboard:</strong> Tap the star icon on any online sound clip to save it locally so it plays instantly even on slow connections.</div>
         </div>
       </div>
     </section>
 
-    <!-- Official Channels -->
-    <section class="social-row">
-      <a class="social-btn tg" href="https://t.me/raigenffofc" target="_blank" rel="noopener">
-        <i class="fa-brands fa-telegram"></i>
-        <span>Telegram Channel</span>
-      </a>
-      <a class="social-btn yt" href="https://youtube.com/@raigen_ff" target="_blank" rel="noopener">
-        <i class="fa-brands fa-youtube"></i>
-        <span>YouTube Tutorials</span>
-      </a>
+    <!-- FAQ ACCORDION -->
+    <section id="faq" class="glass-card reveal">
+      <div class="section-head">
+        <span class="section-eyebrow"><i class="fa-solid fa-circle-question"></i> Common Questions</span>
+        <h2 class="section-title">Quick Help &amp; Answers</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Is RAIGEN AudixFF safe for my Main ID?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Yes. RAIGEN AudixFF operates strictly at the Android audio-routing layer using standard system AudioPolicy APIs. It never modifies, patches, or injects into game memory or APK files.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Do I need a rooted phone to use all features?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              No. You can run Music Injection, YouTube Stereo Loopback, Real-Time Voice Changer, and the Soundboard on non-rooted Android 10+ devices using <strong>Shizuku</strong> (Wireless Debugging). Root users can also use Magisk, KernelSU, or APatch.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>How do I get an Access Key to log in?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Open the app and tap <strong>Get Key</strong> on the login screen, or join our official Telegram channel (<strong>@raigenffofc</strong>) below to claim your key. Make sure your VPN is turned OFF while logging in.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Teammates can't hear my Voice Changer — how do I fix it?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Ensure <strong>Mic Inject</strong> is turned ON, <strong>VOICE ON</strong> (Mix My Voice) is enabled, and <strong>Raw Mic</strong> is turned OFF. Then select any preset like Female, Anime Girl, or Monster — it updates live immediately.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Should I enable Local Monitor while playing?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Use <strong>Local Monitor</strong> with earphones if you want to hear the injected music on your own device. Keep it OFF if you are on phone speakers to avoid microphone echo.
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <footer class="footer">
-      &copy; 2026 RAIGEN FF &middot; All Rights Reserved
+    <!-- OFFICIAL CHANNELS -->
+    <section class="glass-card reveal">
+      <div class="section-head">
+        <span class="section-eyebrow"><i class="fa-solid fa-users"></i> Official Community</span>
+        <h2 class="section-title">Keys, Updates &amp; Video Tutorials</h2>
+        <p class="section-sub">Join the official RAIGEN FF community for setup guides, access keys, and new drops.</p>
+      </div>
+
+      <div class="social-grid">
+        <a class="social-card tg" href="https://t.me/raigenffofc" target="_blank" rel="noopener">
+          <div class="social-icon"><i class="fa-brands fa-telegram"></i></div>
+          <div class="social-info">
+            <strong>Official Telegram Channel</strong>
+            <span>@raigenffofc &middot; Access Keys &amp; Announcements</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square social-arrow"></i>
+        </a>
+
+        <a class="social-card yt" href="https://youtube.com/@raigen_ff" target="_blank" rel="noopener">
+          <div class="social-icon"><i class="fa-brands fa-youtube"></i></div>
+          <div class="social-info">
+            <strong>RAIGEN FF YouTube</strong>
+            <span>@raigen_ff &middot; Step-by-Step Setup Tutorials</span>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square social-arrow"></i>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>RAIGEN AudixFF</strong> &middot; Official Release Portal</div>
+      <div>&copy; 2026 RAIGEN FF &middot; All Rights Reserved</div>
     </footer>
   </main>
 
-  <div id="toast" class="toast">
+  <!-- Sticky Mobile Bottom Download Bar -->
+  <div id="stickyDl" class="sticky-dl" aria-hidden="true">
+    <div class="sticky-left">
+      <img src="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/08705D5F-C7C4-40B0-8C14-48ED024E2809.png" alt="RAIGEN AudixFF" />
+      <div>
+        <strong>RAIGEN AudixFF</strong>
+        <span>Official APK &middot; Main ID Safe</span>
+      </div>
+    </div>
+    <a class="sticky-btn js-dl" href="https://raw.githubusercontent.com/rohan-x10/RAIGEN-audix/refs/heads/main/apk/RAIGEN_AUDIX_V2_TEST.apk" download="RAIGEN_AudixFF.apk">
+      <i class="fa-solid fa-download"></i>
+      <span>Download</span>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
     <i class="fa-solid fa-circle-check"></i>
-    <span>Downloading RAIGEN_AudixFF_V1.apk...</span>
+    <span>Starting RAIGEN_AudixFF.apk download...</span>
   </div>
 
   <script>
-    const downloadBtn = document.getElementById('downloadBtn');
-    const btnLabel = document.getElementById('btnLabel');
+    /* ---------- 1. Live Animated Waveform Canvas ---------- */
+    (function initWave() {
+      const canvas = document.getElementById('waveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      function draw() {
+        const w = canvas.getBoundingClientRect().width;
+        const h = canvas.getBoundingClientRect().height;
+        ctx.clearRect(0, 0, w, h);
+
+        const barCount = Math.max(20, Math.floor(w / 7));
+        const gap = w / barCount;
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#38bdf8');
+        grad.addColorStop(0.5, '#818cf8');
+        grad.addColorStop(1, '#34d399');
+        ctx.fillStyle = grad;
+
+        for (let i = 0; i < barCount; i++) {
+          const norm = i / barCount;
+          const env = Math.sin(norm * Math.PI);
+          const wave =
+            Math.sin(i * 0.42 + t * 2.6) * 0.45 +
+            Math.sin(i * 0.19 - t * 1.7) * 0.35 +
+            Math.cos(i * 0.78 + t * 3.2) * 0.2;
+          const amp = (0.22 + Math.abs(wave) * 0.78) * (0.38 + env * 0.62);
+          const barH = Math.max(4, amp * (h - 6));
+          const x = i * gap + 1.5;
+          const y = (h - barH) / 2;
+          const bw = Math.max(2.4, gap - 3.2);
+
+          ctx.beginPath();
+          ctx.roundRect(x, y, bw, barH, 3);
+          ctx.fill();
+        }
+        t += 0.028;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    /* ---------- 2. Interactive Voice Presets Lab ---------- */
+    const VOICE_PRESETS = [
+      { id: 'female', name: 'Female', tag: 'Natural Girl', icon: 'fa-venus', pitch: '+7.5 st', pPct: 78, formant: '+2.6 st', fPct: 68, bass: '-2.0 dB', bPct: 40, fx: 'Soft Air', fxPct: 36, desc: 'Balanced pitch lift with natural vocal-tract formant shaping and smooth air softness for realistic feminine speech.' },
+      { id: 'sweet_girl', name: 'Sweet Girl', tag: 'Young / Soft', icon: 'fa-heart', pitch: '+8.8 st', pPct: 86, formant: '+3.4 st', fPct: 76, bass: '-3.5 dB', bPct: 30, fx: 'Air + Subtle Echo', fxPct: 52, desc: 'Higher youthful tone with light de-essing and gentle shimmer for crisp, soft squad callouts.' },
+      { id: 'mature_girl', name: 'Mature Girl', tag: 'Calm / Deep', icon: 'fa-feather', pitch: '+6.0 st', pPct: 68, formant: '+2.0 st', fPct: 60, bass: '-1.0 dB', bPct: 48, fx: 'Warm Smooth', fxPct: 28, desc: 'Controlled, calm feminine timbre with fuller lower mids and zero harshness.' },
+      { id: 'anime', name: 'Anime Girl', tag: 'Cute / Bright', icon: 'fa-wand-magic-sparkles', pitch: '+9.8 st', pPct: 92, formant: '+4.0 st', fPct: 84, bass: '-4.0 dB', bPct: 26, fx: 'Bright + Echo', fxPct: 60, desc: 'Energetic high-clarity anime character profile with lifted formants and bright presence.' },
+      { id: 'child', name: 'Child', tag: 'Kid Voice', icon: 'fa-face-smile', pitch: '+10.3 st', pPct: 96, formant: '+5.0 st', fPct: 94, bass: '-5.0 dB', bPct: 20, fx: 'High-Pass Clean', fxPct: 45, desc: 'Strong pitch and vocal-tract scaling designed for fun kid-style voice transformations.' },
+      { id: 'deep_male', name: 'Deep Male', tag: 'Heavy Bass', icon: 'fa-mars', pitch: '-3.5 st', pPct: 30, formant: '-1.8 st', fPct: 34, bass: '+4.5 dB', bPct: 82, fx: 'Warm Drive', fxPct: 38, desc: 'Rich, booming low-end boost with subtle vocal weight for deep cinematic voice chat.' },
+      { id: 'monster', name: 'Monster', tag: 'Demon Boss', icon: 'fa-skull', pitch: '-7.0 st', pPct: 16, formant: '-4.6 st', fPct: 18, bass: '+7.0 dB', bPct: 96, fx: 'Ring Mod + Echo', fxPct: 92, desc: 'Heavy sub-bass drop with 22Hz ring modulation, dark echo, and aggressive overdrive.' },
+      { id: 'robot', name: 'Robot', tag: 'Cyborg AI', icon: 'fa-robot', pitch: '-0.5 st', pPct: 48, formant: '+1.0 st', fPct: 55, bass: '-1.0 dB', bPct: 45, fx: '86Hz Ring Synth', fxPct: 84, desc: 'Metallic 86Hz carrier ring modulation and digital echo for an authentic sci-fi AI voice.' },
+      { id: 'radio', name: 'Army Radio', tag: 'Walkie-Talkie', icon: 'fa-walkie-talkie', pitch: '0.0 st', pPct: 50, formant: '0.0 st', fPct: 50, bass: '-9.0 dB', bPct: 14, fx: 'Bandpass + Static', fxPct: 88, desc: 'Tactical 330Hz–3.1kHz radio filter with authentic static drive for military comms.' },
+      { id: 'normal', name: 'Normal', tag: 'Original', icon: 'fa-microphone', pitch: '0.0 st', pPct: 50, formant: '0.0 st', fPct: 50, bass: '0.0 dB', bPct: 50, fx: 'Clean Gain', fxPct: 18, desc: 'Pure unmodified vocal pass-through with automatic level control for clear team chat.' }
+    ];
+
+    const presetGrid = document.getElementById('presetGrid');
+    function selectPreset(id) {
+      const p = VOICE_PRESETS.find(x => x.id === id) || VOICE_PRESETS[0];
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.id === p.id));
+      document.getElementById('viName').textContent = p.name;
+      document.getElementById('viTag').textContent = p.tag;
+      document.getElementById('viDesc').textContent = p.desc;
+      document.getElementById('mPitchVal').textContent = p.pitch;
+      document.getElementById('mPitchBar').style.width = p.pPct + '%';
+      document.getElementById('mFormantVal').textContent = p.formant;
+      document.getElementById('mFormantBar').style.width = p.fPct + '%';
+      document.getElementById('mBassVal').textContent = p.bass;
+      document.getElementById('mBassBar').style.width = p.bPct + '%';
+      document.getElementById('mFxVal').textContent = p.fx;
+      document.getElementById('mFxBar').style.width = p.fxPct + '%';
+    }
+
+    VOICE_PRESETS.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-btn' + (idx === 0 ? ' active' : '');
+      btn.dataset.id = p.id;
+      btn.innerHTML = `
+        <span class="preset-ic"><i class="fa-solid ${p.icon}"></i></span>
+        <span class="preset-txt"><strong>${p.name}</strong><span>${p.tag}</span></span>
+      `;
+      btn.addEventListener('click', () => selectPreset(p.id));
+      presetGrid.appendChild(btn);
+    });
+    selectPreset('female');
+
+    /* ---------- 3. Interactive Floating Overlay Preview ---------- */
+    const OVERLAY_TABS = {
+      audio: {
+        icon: 'fa-solid fa-music',
+        title: 'Device Audio & Imported Tracks',
+        desc: 'Search all songs on your phone or imported audio/video files, scrub the timeline, loop tracks, set volume to MAX, and switch EQ between Norm, Bass, DJ, and Loud.',
+        pills: ['Live Search', 'Play / Pause / Loop', 'Norm · Bass · DJ · Loud', 'Custom Imports']
+      },
+      youtube: {
+        icon: 'fa-brands fa-youtube',
+        title: 'Background YouTube Web Player',
+        desc: 'Search and stream any YouTube song straight into your game mic in HD stereo. Toggle Mobile or Desktop layout and minimize the overlay without stopping playback.',
+        pills: ['Plays While Minimized', 'HD Stereo Loopback', 'Mobile / Desktop UA', 'Back / Home / Reload']
+      },
+      voice: {
+        icon: 'fa-solid fa-wave-square',
+        title: 'Live Voice Changer Grid',
+        desc: 'Toggle Voice Changer ON/OFF with one tap and switch between Female, Anime Girl, Sweet Girl, Child, Deep Male, Monster, Robot, and Army Radio in real time.',
+        pills: ['1-Tap Toggle', '10+ Presets', 'Zero Restart Needed', 'Mixes With Music']
+      },
+      clips: {
+        icon: 'fa-solid fa-sparkles',
+        title: 'Community & Local Soundboard',
+        desc: 'Trigger Meme, Funny, Gaming, Girl, Dialogue, and SFX clips straight into voice chat. Preview clips privately first, save offline favorites, or play your own local clips.',
+        pills: ['Trending & For You', 'Private Preview', 'Offline Favorites', 'Live Progress Bar']
+      }
+    };
+
+    document.querySelectorAll('.ov-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.tab;
+        const data = OVERLAY_TABS[key];
+        if (!data) return;
+        document.querySelectorAll('.ov-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('ovTabTitle').innerHTML = `<i class="${data.icon}"></i> ${data.title}`;
+        document.getElementById('ovTabDesc').textContent = data.desc;
+        document.getElementById('ovTabPills').innerHTML = data.pills.map(p => `<span>${p}</span>`).join('');
+      });
+    });
+
+    /* ---------- 4. Interactive Setup Guide (Shizuku vs Root) ---------- */
+    const GUIDE_STEPS = {
+      shizuku: [
+        { num: '01', title: 'Download & Install the APK', text: 'Tap <strong>Download Official APK</strong> above, open the downloaded file, and allow <code>Install from Unknown Sources</code> if prompted.' },
+        { num: '02', title: 'Sign In With Your Access Key', text: 'Turn OFF any active VPN, open RAIGEN AudixFF, and enter your access key (<code>RGN-XXXX-XXXX-XXXX</code>). Need a key? Tap <strong>Get Key</strong> or visit our Telegram channel.' },
+        { num: '03', title: 'Start Shizuku Service (Non-Root)', text: 'Open the <strong>Shizuku</strong> app, enable Wireless Debugging in Developer Options, and start the Shizuku service. Then return to RAIGEN AudixFF.' },
+        { num: '04', title: 'Select Shizuku & Grant Permissions', text: 'Go to the <strong>Engine</strong> tab, switch <strong>Inject Method</strong> to <code>Shizuku</code>, tap <strong>Grant Shizuku</strong>, and allow Audio, Microphone, and Display Over Other Apps permissions.' },
+        { num: '05', title: 'Turn ON Mic Inject & Open Overlay', text: 'Toggle <strong>Mic Inject</strong> ON in the Engine tab (or tap <code>INJ ON</code> inside the floating overlay). The bubble appears automatically — now launch Free Fire or any game.' },
+        { num: '06', title: 'Play Music, YouTube, Clips & Change Voice', text: 'Turn your in-game mic ON. Tap the floating bubble to switch between Audio, YouTube, Voice Changer, and Soundboard tabs. Enable <code>VOICE ON</code> whenever you want to talk or use Voice FX.' }
+      ],
+      root: [
+        { num: '01', title: 'Download & Install the APK', text: 'Tap <strong>Download Official APK</strong> above, open the installer, and complete installation on your rooted Android 10+ device.' },
+        { num: '02', title: 'Sign In With Your Access Key', text: 'Ensure VPN is OFF, launch RAIGEN AudixFF, and log in using your access key (<code>RGN-XXXX-XXXX-XXXX</code>).' },
+        { num: '03', title: 'Grant Root Superuser Access', text: 'Open the <strong>Engine</strong> tab, keep <strong>Inject Method</strong> on <code>Root</code>, and tap <strong>Check Root</strong>. Approve superuser permission in Magisk, KernelSU, or APatch.' },
+        { num: '04', title: 'Optional: Install Privileged System Module', text: 'For maximum stability, tap <strong>Install Module</strong> in the Engine tab and reboot once — or use instant <strong>Root Daemon</strong> mode directly without rebooting.' },
+        { num: '05', title: 'Enable Mic Inject & HD Stereo', text: 'Grant Audio, Mic, and Overlay permissions, then toggle <strong>Mic Inject</strong> ON. Customize HD Stereo, Mix My Voice, or Voice Changer presets anytime.' },
+        { num: '06', title: 'Control Live Inside Your Game', text: 'Launch your game and turn in-game mic ON. Use the floating bubble to play device music, background YouTube tracks, community clips, or real-time voice effects.' }
+      ]
+    };
+
+    const guideTimeline = document.getElementById('guideTimeline');
+    function renderGuide(mode) {
+      const steps = GUIDE_STEPS[mode] || GUIDE_STEPS.shizuku;
+      guideTimeline.innerHTML = steps.map(s => `
+        <div class="step-card">
+          <div class="step-badge">${s.num}</div>
+          <div class="step-content">
+            <h4>${s.title}</h4>
+            <p>${s.text}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.mode;
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderGuide(mode);
+      });
+    });
+    renderGuide('shizuku');
+
+    /* ---------- 5. FAQ Accordion ---------- */
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const body = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-a').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      });
+    });
+
+    /* ---------- 6. Scroll Reveal & Sticky Download Bar ---------- */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const stickyDl = document.getElementById('stickyDl');
+    const heroCard = document.getElementById('heroCard');
+    if (stickyDl && heroCard) {
+      const heroObs = new IntersectionObserver(entries => {
+        const show = !entries[0].isIntersecting;
+        stickyDl.classList.toggle('show', show);
+        stickyDl.setAttribute('aria-hidden', show ? 'false' : 'true');
+      }, { threshold: 0.08 });
+      heroObs.observe(heroCard);
+    }
+
+    /* ---------- 7. Download Button Feedback & Toast ---------- */
     const toast = document.getElementById('toast');
+    const mainBtnLabel = document.getElementById('mainBtnLabel');
     let toastTimer;
 
-    downloadBtn.addEventListener('click', () => {
-      btnLabel.textContent = 'Starting Download...';
-      toast.classList.add('show');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        btnLabel.textContent = 'Download APK (v1.0)';
-        toast.classList.remove('show');
-      }, 3500);
+    document.querySelectorAll('.js-dl').forEach(el => {
+      el.addEventListener('click', () => {
+        if (mainBtnLabel) mainBtnLabel.textContent = 'Starting Download...';
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          if (mainBtnLabel) mainBtnLabel.textContent = 'Download Official APK';
+          toast.classList.remove('show');
+        }, 3500);
+      });
     });
   </script>
 </body>
